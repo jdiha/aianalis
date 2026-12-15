@@ -1,5 +1,6 @@
 import streamlit as st
 from google import genai
+from google.genai import types
 from dotenv import load_dotenv, set_key
 from pypdf import PdfReader, PdfWriter
 from docx import Document
@@ -1085,7 +1086,11 @@ with tab_tunggal:
                                         2. **ABSTRAK**: Susun paragraf abstrak yang koheren (150-250 kata) dengan gaya bahasa {gaya_abstrak}.
                                         """
 
-                                    raw_response, model_terpakai = panggil_gemini_dengan_fallback(client, [gemini_file, prompt])
+                                    pdf_part = types.Part.from_bytes(
+                                        data=pdf_siap_kirim,
+                                        mime_type="application/pdf"
+                                    )
+                                    raw_response, model_terpakai = panggil_gemini_dengan_fallback(client, [pdf_part, prompt])
                                     clean_md, excel_json = pisahkan_markdown_dan_json(raw_response, "json_excel")
 
                                     st.session_state.hasil_analisis = clean_md
